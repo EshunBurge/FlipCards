@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Original — Eshun Burge — Card Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="ogbar" style="position:fixed;left:0;right:0;top:0;z-index:99;display:flex;justify-content:center;gap:14px;align-items:center;padding:9px 16px;background:#f6f3ed;color:#16181a;font:500 14px/1.3 Inter,system-ui,sans-serif;border-bottom:1px solid #d9d4c8"><span>The original FlipCards deck, preserved.</span><a href="../index.html" style="color:#c8372d;font-weight:600;text-decoration:none">&larr; Back to the new FlipCards</a></div>
+<script>if (window.self !== window.top) document.getElementById('ogbar').hidden = true;</script>
+
+
+  <!-- ============== CARD DECK ============== -->
+  <section class="card-deck-section">
+    <div class="deck-heading">
+      <div class="deck-eyebrow eb-reveal">Choose Your Suit</div>
+      <h2 class="eb-reveal" style="transition-delay:0.12s">Explore My Deck</h2>
+    </div>
+    <div class="card-deck">
+      <a class="playing-card" href="https://eshun.net/software-design/" target="_blank" rel="noopener" aria-label="Software design">
+        <div class="card-inner">
+          <div class="card-face card-back"><img src="cards-back.png" alt=""></div>
+          <div class="card-face card-front"><img src="cards-software.png" alt="Ace of Hearts — Software design"></div>
+        </div>
+      </a>
+      <a class="playing-card" href="https://eshun.net/graphic-design/" target="_blank" rel="noopener" aria-label="Graphic design">
+        <div class="card-inner">
+          <div class="card-face card-back"><img src="cards-back.png" alt=""></div>
+          <div class="card-face card-front"><img src="cards-graphic-design.png" alt="Ace of Spades — Graphic design"></div>
+        </div>
+      </a>
+      <a class="playing-card" href="https://eshun.net/science-projects/" target="_blank" rel="noopener" aria-label="Science projects">
+        <div class="card-inner">
+          <div class="card-face card-back"><img src="cards-back.png" alt=""></div>
+          <div class="card-face card-front"><img src="cards-science.png" alt="Ace of Diamonds — Science projects"></div>
+        </div>
+      </a>
+      <a class="playing-card" href="https://eshun.net/just-for-fun/" target="_blank" rel="noopener" aria-label="Just for fun">
+        <div class="card-inner">
+          <div class="card-face card-back"><img src="cards-back.png" alt=""></div>
+          <div class="card-face card-front"><img src="cards-fun.png" alt="Ace of Clubs — Just for fun"></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

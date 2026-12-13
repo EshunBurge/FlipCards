@@ -221,3 +221,11 @@ main{overflow-x:clip}
 @media(max-width:700px){.tip{font-size:3.2cqw}}
 
 .band-in b{font-variant-emoji:text}
+
+/* original preview */
+.orig{display:grid;grid-template-columns:.8fr 1.4fr;gap:clamp(28px,5vw,72px);align-items:center}
+.orig h2{font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.08}
+.orig-copy p{margin:14px 0 0;color:var(--ink2);font-size:17px}
+.orig-shot iframe{display:block;width:100%;height:clamp(380px,46vw,560px);border:0;background:#000}
+.orig-shot{--dir:-1}
+@media(max-width:860px){.orig{grid-template-columns:1fr}.orig-shot iframe{height:440px}}
