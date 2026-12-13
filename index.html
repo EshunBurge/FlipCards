@@ -3,47 +3,182 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Eshun Burge — Card Deck</title>
+  <title>FlipCards — your menu, dealt like a hand of cards</title>
+  <meta name="claude:search" content="Product website for FlipCards, a builder for playing-card website navigation. Hero is an illustrated oval poker table with wood and leather rail, green felt, five dealt cards and chip stacks. Clean light sections below: features, live templates, steps, embed code, FAQ.">
+  <meta name="description" content="FlipCards turns your site's navigation into playing cards that flip when visitors reach for them. Build a deck in the browser, then drop it on any page.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="flipcards.css">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-  <!-- ============== CARD DECK ============== -->
-  <section class="card-deck-section">
-    <div class="deck-heading">
-      <div class="deck-eyebrow eb-reveal">Choose Your Suit</div>
-      <h2 class="eb-reveal" style="transition-delay:0.12s">Explore My Deck</h2>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <header class="nav" id="top">
+    <div class="nav-in">
+      <a class="brand" href="index.html" aria-label="FlipCards home"><span class="logo" aria-hidden="true">&spades;</span>FlipCards</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#templates">Templates</a>
+        <a href="#how">How it works</a>
+        <a href="#developers">Embed</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-red btn-sm nav-cta" href="builder.html">Open builder</a>
+      </nav>
     </div>
-    <div class="card-deck">
-      <a class="playing-card" href="/software-design/" aria-label="Software design">
-        <div class="card-inner">
-          <div class="card-face card-back"><img src="https://eshun.net/wp-content/uploads/2026/07/cards-01.png" alt=""></div>
-          <div class="card-face card-front"><img src="https://eshun.net/wp-content/uploads/2026/07/cards-02.png" alt="Ace of Hearts — Software design"></div>
-        </div>
-      </a>
-      <a class="playing-card" href="/graphic-design/" aria-label="Graphic design">
-        <div class="card-inner">
-          <div class="card-face card-back"><img src="https://eshun.net/wp-content/uploads/2026/07/cards-01.png" alt=""></div>
-          <div class="card-face card-front"><img src="https://eshun.net/wp-content/uploads/2026/07/cards-03.png" alt="Ace of Spades — Graphic design"></div>
-        </div>
-      </a>
-      <a class="playing-card" href="/science-projects/" aria-label="Science projects">
-        <div class="card-inner">
-          <div class="card-face card-back"><img src="https://eshun.net/wp-content/uploads/2026/07/cards-01.png" alt=""></div>
-          <div class="card-face card-front"><img src="https://eshun.net/wp-content/uploads/2026/07/cards-04.png" alt="Ace of Diamonds — Science projects"></div>
-        </div>
-      </a>
-      <a class="playing-card" href="/just-for-fun/" aria-label="Just for fun">
-        <div class="card-inner">
-          <div class="card-face card-back"><img src="https://eshun.net/wp-content/uploads/2026/07/cards-01.png" alt=""></div>
-          <div class="card-face card-front"><img src="https://eshun.net/wp-content/uploads/2026/07/cards-05.png" alt="Ace of Clubs — Just for fun"></div>
-        </div>
-      </a>
-    </div>
-  </section>
+  </header>
 
-  <script src="script.js"></script>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-copy">
+        <h1 class="split now">Your menu, dealt like a&nbsp;hand&nbsp;of&nbsp;cards.</h1>
+        <p class="lead">FlipCards turns your site&rsquo;s navigation into playing cards that flip when visitors reach for them. Build a deck in the browser, then drop it on any page.</p>
+        <div class="cta">
+          <a class="btn btn-red" href="builder.html">Open the builder</a>
+          <a class="btn btn-line" href="#templates">See templates</a>
+        </div>
+      </div>
+
+      <div class="table-wrap" aria-hidden="true">
+        <div class="scene">
+          <div class="table" id="table">
+            <div class="leather">
+              <div class="cloth" id="cloth">
+                <p class="legend">Every card is a link</p>
+                <div class="deck" id="deck"></div>
+                <div class="chips" id="chips"></div>
+                <span class="dealer">D</span>
+                <div class="dealt" id="dealt"></div>
+                <div class="lamp"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band" aria-hidden="true"><div class="band-in" id="band"></div></div>
+
+    <section id="features" class="sec">
+      <div class="wrap">
+        <h2 class="sec-title split">Make it look like yours</h2>
+        <article class="frow">
+          <div class="frow-copy">
+            <span class="fnum">01</span>
+            <h3>Dress the deck</h3>
+            <p>Six looks to start from, four card backs, and every color, font and edge adjustable. Or upload your own artwork.</p>
+            <ul><li>Live preview as you edit</li><li>Your colors, your fonts</li><li>Optional monogram on the back</li></ul>
+          </div>
+          <figure class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><span>flipcards / builder</span></div>
+            <img loading="lazy" src="shots/builder-look.webp" width="1440" height="900" alt="Look tab with ready-made looks and color pickers">
+          </figure>
+        </article>
+        <article class="frow rev">
+          <div class="frow-copy">
+            <span class="fnum">02</span>
+            <h3>Deal your pages</h3>
+            <p>Every card is a link. Click one in the preview to edit it, then give it a name and a destination.</p>
+            <ul><li>Up to twelve cards</li><li>Reorder with a click</li><li>Pick a suit or your own artwork</li></ul>
+          </div>
+          <figure class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><span>flipcards / builder</span></div>
+            <img loading="lazy" src="shots/builder-cards.webp" width="1440" height="900" alt="A card flipped open in the preview while its fields are edited">
+          </figure>
+        </article>
+        <article class="frow">
+          <div class="frow-copy">
+            <span class="fnum">03</span>
+            <h3>Check every screen</h3>
+            <p>Switch between desktop, tablet and phone before anything goes live. Touch screens get tap to flip, then tap to open.</p>
+            <ul><li>Cards wrap to fit any width</li><li>Gentle motion, easy to turn off</li><li>Calmer deck for reduced motion</li></ul>
+          </div>
+          <figure class="shot">
+            <div class="shot-bar"><i></i><i></i><i></i><span>flipcards / builder</span></div>
+            <img loading="lazy" src="shots/builder-phone.webp" width="1440" height="900" alt="The builder previewing a deck at phone size">
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="templates" class="sec alt">
+      <div class="wrap">
+        <h2 class="sec-title split">Start from a template</h2>
+        <p class="sec-sub">Four ready-made decks. Hover one to see the backs, then open it in the builder.</p>
+        <div id="template-grid" class="tpl-grid"></div>
+      </div>
+    </section>
+
+    <section id="how" class="sec">
+      <div class="wrap">
+        <h2 class="sec-title split">Three steps</h2>
+        <ol class="steps">
+          <li><span class="num">1</span><h3>Pick a template</h3><p>Choose the deck closest to your site, then a look. A short welcome walks you through it.</p></li>
+          <li><span class="num">2</span><h3>Make it yours</h3><p>Rename the cards, set where each one leads, and adjust colors and fonts while watching the preview.</p></li>
+          <li><span class="num">3</span><h3>Put it online</h3><p>Download a page you can upload anywhere, or copy a snippet into the site you already have.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="developers" class="sec alt">
+      <div class="wrap dev">
+        <div class="dev-copy">
+          <h2>It&rsquo;s one snippet.</h2>
+          <p>Every setting is a plain JSON field, so you can edit a deck by hand or generate it from your own data. It works in WordPress, Squarespace, Webflow or plain HTML.</p>
+          <a class="btn btn-red" href="builder.html">Generate my snippet</a>
+        </div>
+        <div class="code-box">
+          <pre id="snippet"><code>&lt;div data-flipcards&gt;
+  &lt;script type="application/json"&gt;
+    { "heading": { "title": "Explore my work" },
+      "cards": [
+        { "suit": "hearts", "title": "About",
+          "link": "/about/" },
+        { "suit": "spades", "title": "Projects",
+          "link": "/projects/" }
+      ] }
+  &lt;/script&gt;
+&lt;/div&gt;
+&lt;script src="flipcards.js"&gt;&lt;/script&gt;</code></pre>
+          <button type="button" class="btn btn-line-light btn-sm copy" id="copy-snippet">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="sec">
+      <div class="wrap faq">
+        <h2>Questions</h2>
+        <div class="faq-list">
+          <details><summary>Do I need to know how to code?</summary><p>No. The builder is point-and-click, and what you download is a normal web page you can upload anywhere. If you do code, the embed is a single snippet.</p></details>
+          <details><summary>Where can I put it?</summary><p>Anywhere that serves web pages: GitHub Pages, Netlify, your current website, or a site builder that lets you paste HTML.</p></details>
+          <details><summary>Can I use my own artwork?</summary><p>Yes. Upload an image for any card&rsquo;s front, or one design for the back of every card. Drawn cards and uploaded art can sit in the same deck.</p></details>
+          <details><summary>What happens on a phone?</summary><p>The first tap flips a card and the second tap opens its link. The cards wrap to fit the screen.</p></details>
+          <details><summary>Will it slow my site down?</summary><p>Barely. It&rsquo;s two small files with no frameworks, and the cards are drawn as vector graphics. A web font loads only if you choose one.</p></details>
+          <details><summary>What about visitors who dislike motion?</summary><p>If their device asks for reduced motion, they get a calmer deck with no dealing or floating.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closer">
+      <div class="wrap closer-in">
+        <div class="floats" id="floats" aria-hidden="true"></div>
+        <h2 class="split">Your first deck takes a few minutes.</h2>
+        <a class="btn btn-white btn-lg" href="builder.html">Open the builder</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">&spades;</span>FlipCards</a>
+      <nav aria-label="Footer"><a href="builder.html">Builder</a><a href="#templates">Templates</a><a href="#faq">FAQ</a><a href="https://github.com/EshunBurge/FlipCards" rel="noopener">GitHub</a></nav>
+      <span class="copy-line">Made by Eshun Burge &middot; <span id="year">2026</span></span>
+    </div>
+  </footer>
+
+  <script src="flipcards.js"></script>
+  <script src="templates.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>

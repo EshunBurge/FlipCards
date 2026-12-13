@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipCards Builder</title>
+  <meta name="claude:search" content="Visual editor for building a flip-card navigation deck. A live preview of playing cards sits beside a panel with tabs for cards, look, layout and publishing, plus a three-step welcome guide, undo and redo, and phone, tablet and desktop preview sizes. Light warm interface matching the FlipCards website, with a green felt preview stage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="flipcards.css">
+  <link rel="stylesheet" href="builder.css">
+</head>
+<body class="bd">
+  <header class="bd-top">
+    <a class="bd-logo" href="index.html" title="Back to the FlipCards website"><i aria-hidden="true">♠</i>FlipCards</a>
+    <div class="bd-tools">
+      <div class="seg" role="group" aria-label="Preview size">
+        <button type="button" data-size="desktop" aria-pressed="true" title="Desktop preview"><span>Desktop</span></button>
+        <button type="button" data-size="tablet" aria-pressed="false" title="Tablet preview"><span>Tablet</span></button>
+        <button type="button" data-size="phone" aria-pressed="false" title="Phone preview"><span>Phone</span></button>
+      </div>
+      <div class="seg" role="group" aria-label="History">
+        <button type="button" id="undo" title="Undo (Ctrl+Z)" disabled><span>Undo</span></button>
+        <button type="button" id="redo" title="Redo (Ctrl+Shift+Z)" disabled><span>Redo</span></button>
+      </div>
+    </div>
+    <button type="button" id="go-publish" class="bd-primary">Get your site →</button>
+  </header>
+
+  <div class="bd-main">
+    <main class="bd-stage" aria-label="Live preview">
+      <div class="bd-frame" id="frame"><div id="deck"></div></div>
+    </main>
+    <aside class="bd-panel" id="panel" aria-label="Editor"></aside>
+    <section class="bd-welcome" id="welcome" role="dialog" aria-labelledby="w-title" hidden></section>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="flipcards.js"></script>
+  <script src="templates.js"></script>
+  <script src="builder.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* FlipCards — styles for the deck. Everything is driven by CSS variables that
+   flipcards.js sets from the config, so you can also override them by hand. */
+
+.fc-root {
+  --fc-bg: #060c1a;
+  --fc-text: #cdcfd4;
+  --fc-accent: #7fc1ea;
+  --fc-head: Georgia, "Times New Roman", serif;
+  --fc-body: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --fc-card-font: "Brush Script MT", cursive;
+  --fc-w: 240px;
+  --fc-gap: 48px;
+  --fc-radius: 4%;
+  --fc-shadow: 0.6;
+  --fc-title-scale: 1;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 3.5rem 1.5rem 4rem;
+  overflow: hidden;
+  background: var(--fc-bg);
+  color: var(--fc-text);
+  font-family: var(--fc-body);
+  container-type: inline-size;
+}
+.fc-root *, .fc-root *::before, .fc-root *::after { box-sizing: border-box; }
+.fc-root.fc-full { min-height: 100vh; min-height: 100svh; }
+
+/* ---------- heading ---------- */
+.fc-heading { text-align: center; margin: 0 auto 2.25rem; }
+.fc-eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--fc-accent);
+  margin-bottom: 1.1rem;
+}
+.fc-title {
+  margin: 0;
+  font-family: var(--fc-head);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  font-size: calc(clamp(3rem, 9vw, 7rem) * var(--fc-title-scale));
+  font-size: calc(clamp(2.1rem, 9cqw, 7rem) * var(--fc-title-scale));
+  overflow-wrap: anywhere;
+  color: var(--fc-text);
+}
+.fc-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 0.84, 0.44, 1);
+}
+.fc-reveal.fc-visible { opacity: 1; transform: none; }
+
+/* ---------- deck ---------- */
+.fc-deck {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: min(var(--fc-gap), 6vw);
+  gap: min(var(--fc-gap), 4cqw);
+  row-gap: min(calc(var(--fc-gap) + 1rem), 8cqw);
+  max-width: 1400px;
+  margin: 0 auto;
+  perspective: 1800px;
+}
+.fc-card {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(90px, 22vw, var(--fc-w));
+  width: clamp(90px, 20cqw, var(--fc-w));
+  aspect-ratio: 872 / 1247;
+  text-decoration: none;
+  color: inherit;
+  outline-offset: 6px;
+  opacity: 0;
+  transform: translateY(160px) rotate(var(--fc-rot, 0deg)) scale(0.85);
+}
+@media (max-width: 640px) {
+  .fc-card { width: min(var(--fc-w), 42vw); }
+}
+@container (max-width: 640px) {
+  .fc-card { width: min(var(--fc-w), 42cqw); }
+}
+.fc-no-deal .fc-card { opacity: 1; transform: none; }
+.fc-in-view .fc-card {
+  animation: fc-deal 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: var(--fc-delay, 0s);
+}
+/* deal animation off: cards just appear */
+.fc-no-deal .fc-in-view .fc-card:not(.fc-floating) { animation: none; opacity: 1; transform: none; }
+@keyframes fc-deal {
+  0%   { opacity: 0; transform: translateY(160px) rotate(var(--fc-rot, 0deg)) scale(0.85); }
+  70%  { opacity: 1; transform: translateY(-10px) rotate(0deg) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+}
+.fc-card.fc-floating {
+  opacity: 1;
+  animation: fc-float 6s ease-in-out infinite;
+  animation-delay: var(--fc-float-delay, 0s);
+}
+@keyframes fc-float {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50%      { transform: translateY(-16px) rotate(1.2deg); }
+}
+.fc-card.fc-floating:hover,
+.fc-card.fc-floating.fc-flipped,
+.fc-card.fc-floating:focus-visible { animation-play-state: paused; }
+
+/* gentle lift on hover (no colored glow) */
+.fc-card { transition: scale 0.35s ease; }
+@media (hover: hover) { .fc-lift .fc-card:hover { scale: 1.04; } }
+.fc-lift .fc-card:focus-visible { scale: 1.04; }
+
+/* ---------- flip ---------- */
+.fc-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (hover: hover) { .fc-card:hover .fc-inner { transform: rotateY(180deg); } }
+.fc-card:focus-visible .fc-inner,
+.fc-card.fc-flipped .fc-inner { transform: rotateY(180deg); }
+.fc-flip-v .fc-card:hover .fc-inner { transform: rotateX(180deg); }
+.fc-flip-v .fc-card:focus-visible .fc-inner,
+.fc-flip-v .fc-card.fc-flipped .fc-inner { transform: rotateX(180deg); }
+@media (hover: none) { .fc-flip-v .fc-card:hover .fc-inner { transform: none; } }
+
+.fc-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--fc-radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  filter:
+    drop-shadow(0 18px 22px rgba(0, 0, 0, calc(0.55 * var(--fc-shadow))))
+    drop-shadow(0 4px 8px rgba(0, 0, 0, calc(0.4 * var(--fc-shadow))));
+}
+.fc-back  { z-index: 2; }
+.fc-front { transform: rotateY(180deg); }
+.fc-flip-v .fc-front { transform: rotateX(180deg); }
+.fc-card:focus-visible { outline: 2px solid var(--fc-accent); }
+
+.fc-face svg { display: block; width: 100%; height: 100%; }
+.fc-face svg text { font-family: var(--fc-card-font); }
+.fc-face svg text.fc-index { font-family: var(--fc-head); }
+.fc-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* art exported as a padded sheet (like the original PNGs): crop the margin */
+.fc-face.fc-trim img {
+  inset: auto;
+  top: -10.263%;
+  left: -18.807%;
+  width: 137.615%;
+  height: 120.289%;
+  max-width: none;
+  object-fit: fill;
+}
+
+/* compact variant: small previews inside other pages */
+.fc-root.fc-compact { padding: 1.25rem 1rem; min-height: 0; justify-content: flex-start; }
+.fc-root.fc-compact .fc-card { width: clamp(40px, 21cqw, var(--fc-w)); }
+.fc-root.fc-compact .fc-deck { row-gap: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-card { opacity: 1; transform: none; animation: none !important; }
+  .fc-inner { transition: transform 0.3s ease; }
+  .fc-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
